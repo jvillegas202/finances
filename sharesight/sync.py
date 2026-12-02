@@ -1,0 +1,138 @@
+"""Fetch today's Sharesight portfolio value and save it to data/.
+
+Runs in GitHub Actions. Needs two repository secrets:
+  SHARESIGHT_CLIENT_ID, SHARESIGHT_CLIENT_SECRET
+Optional variable:
+  SHARESIGHT_PORTFOLIO_IDS  comma-separated ids to include (default: all portfolios)
+
+Writes:
+  data/latest.json   today's value per portfolio and per holding
+  data/history.csv   one row per run (date, portfolio, currency, value)
+
+Uses only the standard library. Never prints the secret or the access token.
+"""
+import csv
+import datetime as dt
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+API = "https://api.sharesight.com"
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "data")
+
+
+def post_form(url, fields):
+    body = urllib.parse.urlencode(fields).encode()
+    req = urllib.request.Request(url, data=body, method="POST",
+                                 headers={"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def get_json(path, token, params=None):
+    url = API + path + ("?" + urllib.parse.urlencode(params) if params else "")
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def number(v):
+    try:
+        return round(float(v), 2)
+    except (TypeError, ValueError):
+        return None
+
+
+def first(d, *keys):
+    for k in keys:
+        if isinstance(d, dict) and d.get(k) not in (None, ""):
+            return d[k]
+    return None
+
+
+def holdings_of(valuation):
+    """Pull holdings out of a valuation report, whatever its exact shape."""
+    out = []
+    groups = valuation.get("sub_totals") or []
+    rows = list(valuation.get("holdings") or [])
+    for g in groups:
+        rows.extend(g.get("holdings") or [])
+    for h in rows:
+        out.append({
+            "symbol": first(h, "symbol", "instrument_code", "code"),
+            "name": first(h, "name", "instrument_name"),
+            "market": first(h, "market", "market_code"),
+            "quantity": number(first(h, "quantity", "units")),
+            "value": number(first(h, "value", "market_value")),
+        })
+    return out
+
+
+def main():
+    cid = os.environ.get("SHARESIGHT_CLIENT_ID", "").strip()
+    secret = os.environ.get("SHARESIGHT_CLIENT_SECRET", "").strip()
+    if not cid or not secret:
+        sys.exit("Missing SHARESIGHT_CLIENT_ID or SHARESIGHT_CLIENT_SECRET secret.")
+    try:
+        tok = post_form(API + "/oauth2/token", {"grant_type": "client_credentials", "client_id": cid, "client_secret": secret})
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Sharesight refused the credentials (HTTP {e.code}). Check the two secrets.")
+    token = tok.get("access_token")
+    if not token:
+        sys.exit("Sharesight did not return an access token.")
+
+    wanted = {s.strip() for s in os.environ.get("SHARESIGHT_PORTFOLIO_IDS", "").split(",") if s.strip()}
+    portfolios = get_json("/api/v2/portfolios.json", token).get("portfolios", [])
+    today = dt.date.today().isoformat()
+    result = {"fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "balance_date": today, "portfolios": []}
+
+    for p in portfolios:
+        pid = str(p.get("id"))
+        if wanted and pid not in wanted:
+            continue
+        try:
+            val = get_json(f"/api/v2/portfolios/{pid}/valuation.json", token, {"balance_date": today})
+        except urllib.error.HTTPError as e:
+            result["portfolios"].append({"id": pid, "name": p.get("name"), "error": f"valuation HTTP {e.code}"})
+            continue
+        value = number(first(val, "value", "market_value", "total_value"))
+        if value is None and isinstance(val.get("totals"), dict):
+            value = number(first(val["totals"], "value", "market_value"))
+        result["portfolios"].append({
+            "id": pid,
+            "name": p.get("name"),
+            "currency": first(val, "currency_code", "currency") or p.get("currency_code"),
+            "value": value,
+            "cash_value": number(first(val, "cash_value")),
+            "holdings": holdings_of(val),
+            "keys_seen": sorted(val.keys()) if value is None else None,
+        })
+
+    ok = [x for x in result["portfolios"] if x.get("value") is not None]
+    currencies = {x.get("currency") for x in ok}
+    result["total_value"] = round(sum(x["value"] for x in ok), 2) if ok else None
+    result["total_currency"] = currencies.pop() if len(currencies) == 1 else None
+
+    os.makedirs(DATA, exist_ok=True)
+    with open(os.path.join(DATA, "latest.json"), "w") as f:
+        json.dump(result, f, indent=2)
+    hist = os.path.join(DATA, "history.csv")
+    new = not os.path.exists(hist)
+    with open(hist, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["date", "portfolio_id", "portfolio", "currency", "value"])
+        for x in ok:
+            w.writerow([today, x["id"], x["name"], x["currency"], x["value"]])
+
+    print(f"Saved {len(ok)} of {len(result['portfolios'])} portfolios; total {result['total_value']} {result['total_currency'] or '(mixed currencies)'}")
+    if not ok:
+        sys.exit("No portfolio value found; see data/latest.json (keys_seen) to adjust the script.")
+
+
+if __name__ == "__main__":
+    main()
