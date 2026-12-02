@@ -1,12 +1,12 @@
 # Sharesight daily value
 
-Saves the value of your Sharesight portfolio once a day, so the "Where my money goes" dashboard and the Balances sheet can show your Stake holdings without typing them in.
+Saves the value of your Sharesight portfolio, and every trade, once a day, so the "Where my money goes" dashboard and the Balances sheet can show your Stake holdings without typing them in.
 
 ## How it works
 
 1. A GitHub Action runs `sharesight/sync.py` every day at 06:17 UTC (and whenever you press **Run workflow**).
 2. The script signs in to the Sharesight API with your app's credentials (OAuth client credentials) and reads each portfolio's valuation for today.
-3. It writes `sharesight/data/latest.json` (value per portfolio and holding) and adds a line to `sharesight/data/history.csv`, then commits them.
+3. It writes `sharesight/data/latest.json` (value per portfolio and holding) adds a line to `sharesight/data/history.csv`, and writes every trade to `sharesight/data/trades.csv`, then commits them.
 4. The monthly "Joint expenses monthly check" scheduled task copies the latest value into the **Stake (Sharesight value)** row of the Balances sheet, which the dashboard reads.
 
 ## Setup

@@ -112,6 +112,39 @@ def main():
             "keys_seen": sorted(val.keys()) if value is None else None,
         })
 
+    # Every trade since the portfolio started, for the dashboard's "Invested" figures.
+    trades = []
+    for p in portfolios:
+        pid = str(p.get("id"))
+        if wanted and pid not in wanted:
+            continue
+        try:
+            body = get_json(f"/api/v2/portfolios/{pid}/trades.json", token, {"start_date": "2015-01-01", "end_date": today})
+        except urllib.error.HTTPError as e:
+            print(f"Trades for portfolio {pid} not read (HTTP {e.code}).")
+            continue
+        for t in body.get("trades", []):
+            trades.append({
+                "id": t.get("id"),
+                "portfolio_id": pid,
+                "date": first(t, "transaction_date", "traded_on", "date"),
+                "type": str(first(t, "transaction_type", "type") or "").upper(),
+                "symbol": first(t, "symbol", "instrument_code"),
+                "market": first(t, "market", "market_code"),
+                "quantity": number(first(t, "quantity", "units")),
+                "price": number(first(t, "price")),
+                "brokerage": number(first(t, "brokerage")),
+                "value": number(first(t, "value", "total_value", "amount")),
+                "currency": first(t, "currency_code", "instrument_currency_code", "brokerage_currency_code"),
+            })
+    trades.sort(key=lambda t: (str(t["date"]), str(t["id"])))
+    os.makedirs(DATA, exist_ok=True)
+    with open(os.path.join(DATA, "trades.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["id", "portfolio_id", "date", "type", "symbol", "market", "quantity", "price", "brokerage", "value", "currency"])
+        w.writeheader()
+        w.writerows(trades)
+    result["trade_count"] = len(trades)
+
     ok = [x for x in result["portfolios"] if x.get("value") is not None]
     currencies = {x.get("currency") for x in ok}
     result["total_value"] = round(sum(x["value"] for x in ok), 2) if ok else None
