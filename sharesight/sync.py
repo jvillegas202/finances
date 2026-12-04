@@ -138,6 +138,36 @@ def main():
                 "currency": first(t, "currency_code", "instrument_currency_code", "brokerage_currency_code"),
             })
     trades.sort(key=lambda t: (str(t["date"]), str(t["id"])))
+
+    # Extra reports for the dashboard's Investments view: saved as Sharesight returns them,
+    # one file per report, so the monthly task can read the fields it needs.
+    reports_dir = os.path.join(DATA, "reports")
+    os.makedirs(reports_dir, exist_ok=True)
+    first_trade = min((str(t["date"]) for t in trades if t.get("date")), default="2020-01-01")
+    for p in portfolios:
+        pid = str(p.get("id"))
+        if wanted and pid not in wanted:
+            continue
+        calls = {
+            "performance_all": (f"/api/v2/portfolios/{pid}/performance.json", {"start_date": first_trade, "end_date": today, "include_sales": "true"}),
+            "payouts": (f"/api/v2/portfolios/{pid}/payouts.json", {"start_date": "2024-07-01", "end_date": today}),
+            "diversity_market": (f"/api/v2/portfolios/{pid}/diversity.json", {"grouping": "market"}),
+            "diversity_country": (f"/api/v2/portfolios/{pid}/diversity.json", {"grouping": "country"}),
+            "diversity_industry": (f"/api/v2/portfolios/{pid}/diversity.json", {"grouping": "industry_classification"}),
+            "diversity_class": (f"/api/v2/portfolios/{pid}/diversity.json", {"grouping": "investment_type"}),
+        }
+        for year in range(2024, int(today[:4]) + 1):
+            start = "2024-07-01" if year == 2024 else f"{year}-01-01"
+            end = min(f"{year}-12-31", today)
+            calls[f"performance_{year}"] = (f"/api/v2/portfolios/{pid}/performance.json", {"start_date": start, "end_date": end, "include_sales": "true"})
+        for name, (path, params) in calls.items():
+            try:
+                body = get_json(path, token, params)
+            except urllib.error.HTTPError as e:
+                body = {"error": f"HTTP {e.code}", "path": path, "params": params}
+            with open(os.path.join(reports_dir, f"{name}.json"), "w") as f:
+                json.dump(body, f, indent=1)
+            print(f"Report {name}: {'error ' + body['error'] if isinstance(body, dict) and 'error' in body and 'path' in body else 'saved'}")
     os.makedirs(DATA, exist_ok=True)
     with open(os.path.join(DATA, "trades.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["id", "portfolio_id", "date", "type", "symbol", "market", "quantity", "price", "brokerage", "value", "currency"])
