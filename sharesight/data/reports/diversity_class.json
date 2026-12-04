@@ -1,0 +1,97 @@
+{
+ "groups": [
+  {
+   "Exchange Traded Fund": {
+    "elements": [
+     {
+      "name": "Vanguard World Fund - Vanguard Information Technology ETF",
+      "code": "VGT",
+      "market": "NYSE",
+      "percentage": 19.7,
+      "value": 10875.19
+     },
+     {
+      "name": "Vanguard Index Funds - Vanguard S&P 500 ETF",
+      "code": "VOO",
+      "market": "NYSE",
+      "percentage": 12.92,
+      "value": 7133.07
+     },
+     {
+      "name": "Vanguard Australian Shares Index Etf",
+      "code": "VAS",
+      "market": "ASX",
+      "percentage": 41.73,
+      "value": 23036.44
+     },
+     {
+      "name": "Vanguard Ethically Conscious Intl Shares Indx Etf",
+      "code": "VESG",
+      "market": "ASX",
+      "percentage": 17.21,
+      "value": 9498.96
+     }
+    ],
+    "percentage": 91.56,
+    "value": 50543.66
+   }
+  },
+  {
+   "Ordinary Shares": {
+    "elements": [
+     {
+      "name": "Walt Disney Co (The)",
+      "code": "DIS",
+      "market": "NYSE",
+      "percentage": 2.51,
+      "value": 1387.66
+     },
+     {
+      "name": "Innovative Industrial Properties Inc",
+      "code": "IIPR",
+      "market": "NYSE",
+      "percentage": 3.07,
+      "value": 1694.72
+     },
+     {
+      "name": "Talga Group Ltd",
+      "code": "TLG",
+      "market": "ASX",
+      "percentage": 1.03,
+      "value": 570.0
+     },
+     {
+      "name": "Wam Research Ltd",
+      "code": "WAX",
+      "market": "ASX",
+      "percentage": 1.36,
+      "value": 748.3
+     },
+     {
+      "name": "Lake Resources",
+      "code": "LKE",
+      "market": "ASX",
+      "percentage": 0.11,
+      "value": 58.65
+     },
+     {
+      "name": "Rivian Automotive Inc - Ordinary Shares - Class A",
+      "code": "RIVN",
+      "market": "NASDAQ",
+      "percentage": 0.37,
+      "value": 202.36
+     }
+    ],
+    "percentage": 8.44,
+    "value": 4661.68
+   }
+  }
+ ],
+ "percentage": 100.0,
+ "value": 55205.35,
+ "date": "2026-12-05",
+ "links": {
+  "portfolio": "https://api.sharesight.com/api/v2/portfolios/559645?consolidated=false",
+  "self": "https://api.sharesight.com/api/v2/portfolios/559645/diversity?consolidated=false&date=2026-12-05&grouping=investment_type"
+ }
+}
