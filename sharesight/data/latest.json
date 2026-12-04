@@ -1,0 +1,89 @@
+{
+  "fetched_at": "2026-12-04T13:03:10+00:00",
+  "balance_date": "2026-12-04",
+  "portfolios": [
+    {
+      "id": "559645",
+      "name": "Jona's Portfolio",
+      "currency": "AUD",
+      "value": 55655.32,
+      "cash_value": null,
+      "holdings": [
+        {
+          "symbol": "LKE",
+          "name": "Lake Resources",
+          "market": "ASX",
+          "quantity": 2550.0,
+          "value": 58.65
+        },
+        {
+          "symbol": "TLG",
+          "name": "Talga Group Ltd",
+          "market": "ASX",
+          "quantity": 3000.0,
+          "value": 570.0
+        },
+        {
+          "symbol": "VAS",
+          "name": "Vanguard Australian Shares Index Etf",
+          "market": "ASX",
+          "quantity": 203.0,
+          "value": 23036.44
+        },
+        {
+          "symbol": "VESG",
+          "name": "Vanguard Ethically Conscious Intl Shares Indx Etf",
+          "market": "ASX",
+          "quantity": 79.0,
+          "value": 9498.96
+        },
+        {
+          "symbol": "WAX",
+          "name": "Wam Research Ltd",
+          "market": "ASX",
+          "quantity": 1069.0,
+          "value": 748.3
+        },
+        {
+          "symbol": "RIVN",
+          "name": "Rivian Automotive Inc - Ordinary Shares - Class A",
+          "market": "NASDAQ",
+          "quantity": 10.62,
+          "value": 197.16
+        },
+        {
+          "symbol": "DIS",
+          "name": "Walt Disney Co (The)",
+          "market": "NYSE",
+          "quantity": 7.0,
+          "value": 1383.71
+        },
+        {
+          "symbol": "IIPR",
+          "name": "Innovative Industrial Properties Inc",
+          "market": "NYSE",
+          "quantity": 23.93,
+          "value": 1697.03
+        },
+        {
+          "symbol": "VGT",
+          "name": "Vanguard World Fund - Vanguard Information Technology ETF",
+          "market": "NYSE",
+          "quantity": 67.71,
+          "value": 11229.95
+        },
+        {
+          "symbol": "VOO",
+          "name": "Vanguard Index Funds - Vanguard S&P 500 ETF",
+          "market": "NYSE",
+          "quantity": 7.0,
+          "value": 7235.12
+        }
+      ],
+      "keys_seen": null
+    }
+  ],
+  "trade_count": 265,
+  "total_value": 55655.32,
+  "total_currency": "AUD"
+}
