@@ -8,6 +8,7 @@ Optional variable:
 Writes:
   data/latest.json   today's value per portfolio and per holding
   data/history.csv   one row per run (date, portfolio, currency, value)
+  data/month_end_values.csv  portfolio value at each month end since Jun 2024
 
 Uses only the standard library. Never prints the secret or the access token.
 """
@@ -168,6 +169,44 @@ def main():
             with open(os.path.join(reports_dir, f"{name}.json"), "w") as f:
                 json.dump(body, f, indent=1)
             print(f"Report {name}: {'error ' + body['error'] if isinstance(body, dict) and 'error' in body and 'path' in body else 'saved'}")
+    # Month-end portfolio values since Jun 2024, for the dashboard's net worth history.
+    # Months already saved are kept; only missing month-ends are fetched.
+    me_path = os.path.join(DATA, "month_end_values.csv")
+    saved = {}
+    if os.path.exists(me_path):
+        with open(me_path, newline="") as f:
+            for r in csv.DictReader(f):
+                saved[(r["portfolio_id"], r["date"])] = r
+    month_ends = []
+    y, m = 2024, 7
+    while True:
+        me = dt.date(y, m, 1) - dt.timedelta(days=1)
+        if me >= dt.date.fromisoformat(today):
+            break
+        month_ends.append(me.isoformat())
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    for p in portfolios:
+        pid = str(p.get("id"))
+        if wanted and pid not in wanted:
+            continue
+        for me in month_ends:
+            if (pid, me) in saved:
+                continue
+            try:
+                val = get_json(f"/api/v2/portfolios/{pid}/valuation.json", token, {"balance_date": me})
+            except urllib.error.HTTPError as e:
+                print(f"Month-end value {me} for {pid} not read (HTTP {e.code}).")
+                continue
+            v = number(first(val, "value", "market_value", "total_value"))
+            if v is None and isinstance(val.get("totals"), dict):
+                v = number(first(val["totals"], "value", "market_value"))
+            saved[(pid, me)] = {"date": me, "portfolio_id": pid, "currency": first(val, "currency_code", "currency") or p.get("currency_code"), "value": v}
+    with open(me_path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["date", "portfolio_id", "currency", "value"])
+        w.writeheader()
+        w.writerows(sorted(saved.values(), key=lambda r: (r["date"], r["portfolio_id"])))
+    print(f"Month-end values: {len(saved)} saved")
+
     os.makedirs(DATA, exist_ok=True)
     with open(os.path.join(DATA, "trades.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["id", "portfolio_id", "date", "type", "symbol", "market", "quantity", "price", "brokerage", "value", "currency"])
