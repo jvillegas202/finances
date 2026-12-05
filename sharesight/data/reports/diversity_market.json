@@ -7,14 +7,14 @@
       "name": "Vanguard Australian Shares Index Etf",
       "code": "VAS",
       "market": "ASX",
-      "percentage": 41.73,
+      "percentage": 41.79,
       "value": 23036.44
      },
      {
       "name": "Vanguard Ethically Conscious Intl Shares Indx Etf",
       "code": "VESG",
       "market": "ASX",
-      "percentage": 17.21,
+      "percentage": 17.23,
       "value": 9498.96
      },
      {
@@ -39,7 +39,7 @@
       "value": 58.65
      }
     ],
-    "percentage": 61.43,
+    "percentage": 61.52,
     "value": 33912.35
    }
   },
@@ -50,12 +50,12 @@
       "name": "Rivian Automotive Inc - Ordinary Shares - Class A",
       "code": "RIVN",
       "market": "NASDAQ",
-      "percentage": 0.37,
-      "value": 202.36
+      "percentage": 0.36,
+      "value": 198.53
      }
     ],
-    "percentage": 0.37,
-    "value": 202.36
+    "percentage": 0.36,
+    "value": 198.53
    }
   },
   {
@@ -65,41 +65,41 @@
       "name": "Vanguard World Fund - Vanguard Information Technology ETF",
       "code": "VGT",
       "market": "NYSE",
-      "percentage": 19.7,
-      "value": 10875.19
+      "percentage": 19.65,
+      "value": 10831.57
      },
      {
       "name": "Vanguard Index Funds - Vanguard S&P 500 ETF",
       "code": "VOO",
       "market": "NYSE",
-      "percentage": 12.92,
-      "value": 7133.07
+      "percentage": 12.91,
+      "value": 7118.8
      },
      {
       "name": "Walt Disney Co (The)",
       "code": "DIS",
       "market": "NYSE",
       "percentage": 2.51,
-      "value": 1387.66
+      "value": 1382.88
      },
      {
       "name": "Innovative Industrial Properties Inc",
       "code": "IIPR",
       "market": "NYSE",
-      "percentage": 3.07,
-      "value": 1694.72
+      "percentage": 3.05,
+      "value": 1681.87
      }
     ],
-    "percentage": 38.2,
-    "value": 21090.63
+    "percentage": 38.12,
+    "value": 21015.12
    }
   }
  ],
  "percentage": 100.0,
- "value": 55205.35,
- "date": "2026-12-05",
+ "value": 55126.0,
+ "date": "2026-12-06",
  "links": {
   "portfolio": "https://api.sharesight.com/api/v2/portfolios/559645?consolidated=false",
-  "self": "https://api.sharesight.com/api/v2/portfolios/559645/diversity?consolidated=false&date=2026-12-05&grouping=market"
+  "self": "https://api.sharesight.com/api/v2/portfolios/559645/diversity?consolidated=false&date=2026-12-06&grouping=market"
  }
 }

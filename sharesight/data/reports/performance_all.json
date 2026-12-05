@@ -3,17 +3,17 @@
  "portfolio_id": 559645,
  "grouping": "market",
  "custom_group_id": null,
- "value": 55204.94,
- "capital_gain": 37582.51,
- "capital_gain_percent": 6.59,
+ "value": 55125.59,
+ "capital_gain": 37485.26,
+ "capital_gain_percent": 6.57,
  "payout_gain": 16745.78,
- "payout_gain_percent": 2.94,
- "currency_gain": 3012.81,
+ "payout_gain_percent": 2.93,
+ "currency_gain": 3030.73,
  "currency_gain_percent": 0.53,
- "total_gain": 57341.1,
- "total_gain_percent": 10.05,
+ "total_gain": 57261.77,
+ "total_gain_percent": 10.04,
  "start_date": "2020-10-05",
- "end_date": "2026-12-04",
+ "end_date": "2026-12-05",
  "include_sales": true,
  "holdings": [
   {
@@ -44,13 +44,13 @@
    "value": 58.65,
    "quantity": 2550.0,
    "capital_gain": -763.26,
-   "capital_gain_percent": -19.81,
+   "capital_gain_percent": -19.8,
    "payout_gain": 0.0,
    "payout_gain_percent": 0.0,
    "currency_gain": 0.0,
    "currency_gain_percent": 0.0,
    "total_gain": -763.26,
-   "total_gain_percent": -19.81
+   "total_gain_percent": -19.8
   },
   {
    "id": 11646916,
@@ -98,13 +98,13 @@
    "value": 570.0,
    "quantity": 3000.0,
    "capital_gain": -4388.0,
-   "capital_gain_percent": -14.87,
+   "capital_gain_percent": -14.86,
    "payout_gain": 0.0,
    "payout_gain_percent": 0.0,
    "currency_gain": 0.0,
    "currency_gain_percent": 0.0,
    "total_gain": -4388.0,
-   "total_gain_percent": -14.87
+   "total_gain_percent": -14.86
   },
   {
    "id": 11398857,
@@ -122,7 +122,7 @@
    "currency_gain": 0.0,
    "currency_gain_percent": 0.0,
    "total_gain": 19395.34,
-   "total_gain_percent": 12.26
+   "total_gain_percent": 12.25
   },
   {
    "id": 11654982,
@@ -134,13 +134,13 @@
    "value": 9498.96,
    "quantity": 79.0,
    "capital_gain": 6745.21,
-   "capital_gain_percent": 17.85,
+   "capital_gain_percent": 17.84,
    "payout_gain": 793.34,
    "payout_gain_percent": 2.1,
    "currency_gain": 0.0,
    "currency_gain_percent": 0.0,
    "total_gain": 7538.55,
-   "total_gain_percent": 19.95
+   "total_gain_percent": 19.94
   },
   {
    "id": 12256937,
@@ -170,9 +170,9 @@
    "value": 748.3,
    "quantity": 1069.0,
    "capital_gain": -790.66,
-   "capital_gain_percent": -10.99,
+   "capital_gain_percent": -10.98,
    "payout_gain": 644.55,
-   "payout_gain_percent": 8.96,
+   "payout_gain_percent": 8.95,
    "currency_gain": 0.0,
    "currency_gain_percent": 0.0,
    "total_gain": -146.11,
@@ -365,16 +365,16 @@
    "market": "NASDAQ",
    "grouping": "NASDAQ",
    "name": "Rivian Automotive Inc - Ordinary Shares - Class A",
-   "value": 202.36,
+   "value": 198.53,
    "quantity": 10.61524743,
-   "capital_gain": -881.78,
-   "capital_gain_percent": -18.19,
+   "capital_gain": -886.7,
+   "capital_gain_percent": -18.28,
    "payout_gain": 0.0,
    "payout_gain_percent": 0.0,
-   "currency_gain": 82.73,
-   "currency_gain_percent": 1.71,
-   "total_gain": -799.05,
-   "total_gain_percent": -16.48
+   "currency_gain": 83.82,
+   "currency_gain_percent": 1.73,
+   "total_gain": -802.88,
+   "total_gain_percent": -16.55
   },
   {
    "id": 15813224,
@@ -491,16 +491,16 @@
    "market": "NYSE",
    "grouping": "NYSE",
    "name": "Walt Disney Co (The)",
-   "value": 1387.66,
+   "value": 1382.88,
    "quantity": 7.0,
-   "capital_gain": -275.83,
-   "capital_gain_percent": -3.12,
+   "capital_gain": -282.27,
+   "capital_gain_percent": -3.19,
    "payout_gain": 36.39,
    "payout_gain_percent": 0.41,
-   "currency_gain": 190.93,
-   "currency_gain_percent": 2.16,
-   "total_gain": -48.51,
-   "total_gain_percent": -0.55
+   "currency_gain": 192.6,
+   "currency_gain_percent": 2.18,
+   "total_gain": -53.28,
+   "total_gain_percent": -0.6
   },
   {
    "id": 11272938,
@@ -509,16 +509,16 @@
    "market": "NYSE",
    "grouping": "NYSE",
    "name": "Innovative Industrial Properties Inc",
-   "value": 1694.72,
+   "value": 1681.87,
    "quantity": 23.92500074,
-   "capital_gain": -4271.64,
-   "capital_gain_percent": -13.86,
+   "capital_gain": -4290.5,
+   "capital_gain_percent": -13.91,
    "payout_gain": 1439.23,
    "payout_gain_percent": 4.67,
-   "currency_gain": 644.99,
-   "currency_gain_percent": 2.09,
-   "total_gain": -2187.42,
-   "total_gain_percent": -7.1
+   "currency_gain": 651.0,
+   "currency_gain_percent": 2.11,
+   "total_gain": -2200.27,
+   "total_gain_percent": -7.14
   },
   {
    "id": 11716057,
@@ -581,16 +581,16 @@
    "market": "NYSE",
    "grouping": "NYSE",
    "name": "Vanguard World Fund - Vanguard Information Technology ETF",
-   "value": 10875.19,
+   "value": 10831.57,
    "quantity": 67.70503216,
-   "capital_gain": 18941.31,
-   "capital_gain_percent": 27.33,
+   "capital_gain": 18893.21,
+   "capital_gain_percent": 27.26,
    "payout_gain": 722.73,
    "payout_gain_percent": 1.04,
-   "currency_gain": 406.04,
+   "currency_gain": 410.53,
    "currency_gain_percent": 0.59,
-   "total_gain": 20070.08,
-   "total_gain_percent": 28.96
+   "total_gain": 20026.47,
+   "total_gain_percent": 28.9
   },
   {
    "id": 11272738,
@@ -599,16 +599,16 @@
    "market": "NYSE",
    "grouping": "NYSE",
    "name": "Vanguard Index Funds - Vanguard S&P 500 ETF",
-   "value": 7133.07,
+   "value": 7118.8,
    "quantity": 7.0,
-   "capital_gain": 10922.83,
-   "capital_gain_percent": 15.37,
+   "capital_gain": 10903.9,
+   "capital_gain_percent": 15.34,
    "payout_gain": 1249.33,
    "payout_gain_percent": 1.76,
-   "currency_gain": -328.59,
+   "currency_gain": -323.93,
    "currency_gain_percent": -0.46,
-   "total_gain": 11843.57,
-   "total_gain_percent": 16.66
+   "total_gain": 11829.3,
+   "total_gain_percent": 16.64
   },
   {
    "id": 11727456,
@@ -645,31 +645,31 @@
   },
   {
    "market": "NASDAQ",
-   "value": 201.95,
-   "capital_gain": 6186.89,
-   "capital_gain_percent": 8.81,
+   "value": 198.12,
+   "capital_gain": 6181.97,
+   "capital_gain_percent": 8.8,
    "payout_gain": 317.34,
    "payout_gain_percent": 0.45,
-   "currency_gain": 1785.46,
+   "currency_gain": 1786.55,
    "currency_gain_percent": 2.54,
-   "total_gain": 8289.69,
+   "total_gain": 8285.86,
    "total_gain_percent": 11.8
   },
   {
    "market": "NYSE",
-   "value": 21090.64,
-   "capital_gain": 23907.07,
-   "capital_gain_percent": 12.44,
+   "value": 21015.12,
+   "capital_gain": 23814.74,
+   "capital_gain_percent": 12.39,
    "payout_gain": 3483.8,
    "payout_gain_percent": 1.81,
-   "currency_gain": 1227.35,
-   "currency_gain_percent": 0.64,
-   "total_gain": 28618.22,
-   "total_gain_percent": 14.89
+   "currency_gain": 1244.18,
+   "currency_gain_percent": 0.65,
+   "total_gain": 28542.72,
+   "total_gain_percent": 14.85
   }
  ],
  "links": {
   "portfolio": "https://api.sharesight.com/api/v2/portfolios/559645?consolidated=false",
-  "self": "https://api.sharesight.com/api/v2/portfolios/559645/performance?consolidated=false&end_date=2026-12-04&grouping=market&include_sales=true&start_date=2020-10-05"
+  "self": "https://api.sharesight.com/api/v2/portfolios/559645/performance?consolidated=false&end_date=2026-12-05&grouping=market&include_sales=true&start_date=2020-10-05"
  }
 }
