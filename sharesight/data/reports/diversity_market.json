@@ -39,7 +39,7 @@
       "value": 58.65
      }
     ],
-    "percentage": 61.52,
+    "percentage": 61.53,
     "value": 33912.35
    }
   },
@@ -51,11 +51,11 @@
       "code": "RIVN",
       "market": "NASDAQ",
       "percentage": 0.36,
-      "value": 198.53
+      "value": 198.47
      }
     ],
     "percentage": 0.36,
-    "value": 198.53
+    "value": 198.47
    }
   },
   {
@@ -66,40 +66,40 @@
       "code": "VGT",
       "market": "NYSE",
       "percentage": 19.65,
-      "value": 10831.57
+      "value": 10828.28
      },
      {
       "name": "Vanguard Index Funds - Vanguard S&P 500 ETF",
       "code": "VOO",
       "market": "NYSE",
       "percentage": 12.91,
-      "value": 7118.8
+      "value": 7116.63
      },
      {
       "name": "Walt Disney Co (The)",
       "code": "DIS",
       "market": "NYSE",
       "percentage": 2.51,
-      "value": 1382.88
+      "value": 1382.46
      },
      {
       "name": "Innovative Industrial Properties Inc",
       "code": "IIPR",
       "market": "NYSE",
       "percentage": 3.05,
-      "value": 1681.87
+      "value": 1681.36
      }
     ],
-    "percentage": 38.12,
-    "value": 21015.12
+    "percentage": 38.11,
+    "value": 21008.74
    }
   }
  ],
  "percentage": 100.0,
- "value": 55126.0,
- "date": "2026-12-06",
+ "value": 55119.56,
+ "date": "2026-12-07",
  "links": {
   "portfolio": "https://api.sharesight.com/api/v2/portfolios/559645?consolidated=false",
-  "self": "https://api.sharesight.com/api/v2/portfolios/559645/diversity?consolidated=false&date=2026-12-06&grouping=market"
+  "self": "https://api.sharesight.com/api/v2/portfolios/559645/diversity?consolidated=false&date=2026-12-07&grouping=market"
  }
 }

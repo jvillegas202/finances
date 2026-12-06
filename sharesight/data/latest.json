@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-12-05T21:00:31+00:00",
-  "balance_date": "2026-12-05",
+  "fetched_at": "2026-12-06T15:41:11+00:00",
+  "balance_date": "2026-12-06",
   "portfolios": [
     {
       "id": "559645",
       "name": "Jona's Portfolio",
       "currency": "AUD",
-      "value": 55126.0,
+      "value": 55119.55,
       "cash_value": null,
       "holdings": [
         {
@@ -49,41 +49,41 @@
           "name": "Rivian Automotive Inc - Ordinary Shares - Class A",
           "market": "NASDAQ",
           "quantity": 10.62,
-          "value": 198.53
+          "value": 198.47
         },
         {
           "symbol": "DIS",
           "name": "Walt Disney Co (The)",
           "market": "NYSE",
           "quantity": 7.0,
-          "value": 1382.88
+          "value": 1382.46
         },
         {
           "symbol": "IIPR",
           "name": "Innovative Industrial Properties Inc",
           "market": "NYSE",
           "quantity": 23.93,
-          "value": 1681.87
+          "value": 1681.36
         },
         {
           "symbol": "VGT",
           "name": "Vanguard World Fund - Vanguard Information Technology ETF",
           "market": "NYSE",
           "quantity": 67.71,
-          "value": 10831.57
+          "value": 10828.28
         },
         {
           "symbol": "VOO",
           "name": "Vanguard Index Funds - Vanguard S&P 500 ETF",
           "market": "NYSE",
           "quantity": 7.0,
-          "value": 7118.8
+          "value": 7116.63
         }
       ],
       "keys_seen": null
     }
   ],
   "trade_count": 265,
-  "total_value": 55126.0,
+  "total_value": 55119.55,
   "total_currency": "AUD"
 }
